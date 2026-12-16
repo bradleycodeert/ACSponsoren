@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T21:42:38.136Z",
+  "updated": "2026-12-16T22:01:26.703Z",
   "sponsors": [
     {
       "id": "8wvkouwptp",
@@ -952,13 +952,6 @@
       "url": "",
       "category": "ambassadeur",
       "logo": "logos/dreijer-event-support-au2ei5.png"
-    },
-    {
-      "id": "grhahrzje4",
-      "name": "Test",
-      "url": "",
-      "category": "ambassadeur",
-      "logo": "logos/test-tkgb1b.png"
     }
   ]
 }
