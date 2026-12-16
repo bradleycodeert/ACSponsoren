@@ -75,6 +75,10 @@ input:focus-visible, button:focus-visible, .btn:focus-visible { outline: 2px sol
 .btn.danger:hover { background: #fdecec; }
 .btn.ghost { border-color: transparent; color: var(--muted); }
 .btn.small { padding: 4px 10px; font-size: 13px; }
+.btn.light { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.5); color: #fff; align-self: center; }
+.btn.light:hover { background: rgba(255,255,255,.28); }
+.login { max-width: 420px; margin: 48px auto; }
+input.pw { flex: 1 1 260px; font-family: ui-monospace, Menlo, monospace; }
 .btn.icon { padding: 4px 8px; font-size: 14px; line-height: 1; }
 .btn:disabled { opacity: .5; cursor: default; }
 

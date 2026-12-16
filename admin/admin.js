@@ -12,6 +12,8 @@
   var LOGO_DIR = 'logos/';
   var MAX_W = 800, MAX_H = 400;
   var SETTINGS_KEY = 'acs-admin-settings';
+  var AUTH_PATH = 'admin/auth.json'; // versleuteld token, te openen met het beheerderswachtwoord
+  var PBKDF2_ITER = 600000;
   var CATS = { ambassadeur: 'Ambassadeur', vriend: 'Vriend' };
 
   var $ = function (s, el) { return (el || document).querySelector(s); };
@@ -218,8 +220,8 @@
       return self.head()
         .then(function (sha) { head = sha; return self.readData(sha); })
         .then(function (cur) {
-          next = mutate(clone(cur));
-          next.updated = new Date().toISOString();
+          next = mutate ? mutate(clone(cur)) : null;
+          if (next) next.updated = new Date().toISOString();
           return Promise.all([blobsP, self.req('/git/commits/' + head)]);
         })
         .then(function (res) {
@@ -227,7 +229,10 @@
           remove.forEach(function (p) {
             if (p && p.indexOf(LOGO_DIR) === 0) entries.push({ path: p, mode: '100644', type: 'blob', sha: null });
           });
-          entries.push({ path: DATA_PATH, mode: '100644', type: 'blob', content: JSON.stringify(next, null, 2) + '\n' });
+          (opts.text || []).forEach(function (t) {
+            entries.push({ path: t.path, mode: '100644', type: 'blob', content: t.content });
+          });
+          if (next) entries.push({ path: DATA_PATH, mode: '100644', type: 'blob', content: JSON.stringify(next, null, 2) + '\n' });
           return self.req('/git/trees', 'POST', { base_tree: res[1].tree.sha, tree: entries });
         })
         .then(function (tree) {
@@ -535,10 +540,10 @@
   var EMBEDS = [
     { file: 'carrousel.html', title: 'Carrousel (alle logo\'s)', query: '?bg=ffffff', height: 70,
       tip: 'Opties: speed (snelheid, standaard 40), height (logohoogte, standaard 40), gap (ruimte), bg (achtergrond, bijv. ffffff of transparent), direction=right, shuffle=1.' },
-    { file: 'ambassadeurs.html', title: 'Ambassadeurs v/d Cross', query: '', height: 600,
-      tip: 'Opties: size (hoogte van een logokaart, standaard 120), gap, card=0 (zonder witte kaart), align=left, bg, shuffle=1.' },
-    { file: 'vrienden.html', title: 'Vrienden v/d Cross', query: '', height: 400,
-      tip: 'Opties: size (standaard 80), gap, card=0, align=left, bg, shuffle=1.' }
+    { file: 'ambassadeurs.html', title: 'Ambassadeurs v/d Cross', query: '', height: 900,
+      tip: 'Schaalt vanzelf mee met het embedvak (ook op mobiel): hoe hoger het vak, hoe groter de logo\'s. Opties: max (maximale kaarthoogte, standaard 140), size (vaste kaarthoogte), gap, card=0 (zonder witte kaart), align=left, bg, shuffle=1.' },
+    { file: 'vrienden.html', title: 'Vrienden v/d Cross', query: '', height: 700,
+      tip: 'Schaalt vanzelf mee met het embedvak (ook op mobiel). Opties: max (standaard 100), size, gap, card=0, align=left, bg, shuffle=1.' }
   ];
 
   function renderEmbeds() {
@@ -600,6 +605,114 @@
     (remember ? localStorage : sessionStorage).setItem(SETTINGS_KEY, JSON.stringify(s));
   }
 
+  /* ======================= Wachtwoord ======================= */
+  /*
+   * Het GitHub-token staat versleuteld in admin/auth.json (AES-GCM, sleutel via PBKDF2
+   * uit het wachtwoord). Alleen wie het wachtwoord kent, kan het token ontsleutelen.
+   */
+
+  function b64(buf) { return bytesToB64(new Uint8Array(buf)); }
+  function unb64(str) {
+    var bin = atob(str);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function deriveKey(password, salt, iter) {
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(password.trim()), 'PBKDF2', false, ['deriveKey'])
+      .then(function (base) {
+        return crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: salt, iterations: iter, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+      });
+  }
+
+  function encryptConfig(cfg, password) {
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    var plain = new TextEncoder().encode(JSON.stringify(cfg));
+    return deriveKey(password, salt, PBKDF2_ITER).then(function (key) {
+      return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, plain);
+    }).then(function (ct) {
+      return { v: 1, kdf: 'PBKDF2-SHA256', iter: PBKDF2_ITER, salt: b64(salt), iv: b64(iv), data: b64(ct),
+               created: new Date().toISOString() };
+    });
+  }
+
+  function decryptConfig(auth, password) {
+    return deriveKey(password, unb64(auth.salt), auth.iter).then(function (key) {
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(auth.iv) }, key, unb64(auth.data));
+    }).then(function (plain) {
+      return JSON.parse(new TextDecoder().decode(plain));
+    }, function () {
+      throw new Error('Onjuist wachtwoord.');
+    });
+  }
+
+  function fetchAuth() {
+    if (location.protocol.indexOf('http') !== 0) return Promise.resolve(null);
+    var url = new URL('auth.json', location.href);
+    url.searchParams.set('t', Date.now());
+    return fetch(url.href, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (a) { return a && a.data && a.salt && a.iv ? a : null; })
+      .catch(function () { return null; });
+  }
+
+  // Willekeurig wachtwoord: 5 groepjes van 4 tekens (± 115 bits), zonder verwarrende tekens
+  function randomPassword() {
+    var chars = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var out = [];
+    var buf = new Uint32Array(20);
+    crypto.getRandomValues(buf);
+    for (var i = 0; i < 20; i++) out.push(chars[buf[i] % chars.length]);
+    return out.join('').match(/.{4}/g).join('-');
+  }
+
+  var authInfo = null;
+
+  function renderPasswordPanel() {
+    var panel = $('#pwPanel');
+    panel.hidden = !(backend instanceof GitHubBackend);
+    $('#pwState').textContent = authInfo
+      ? 'Er is een wachtwoord ingesteld (sinds ' + new Date(authInfo.created || Date.now()).toLocaleDateString('nl-NL') + '). Opnieuw opslaan vervangt het.'
+      : 'Er is nog geen wachtwoord ingesteld. Beheerders hebben nu nog een GitHub-token nodig.';
+  }
+
+  function savePassword() {
+    var pw = $('#pwInput').value.trim();
+    if (pw.length < 12) { toast('Kies een wachtwoord van minstens 12 tekens.', true); return; }
+    var cfg = { owner: backend.owner, repo: backend.repo, branch: backend.branch, token: backend.token };
+    var btn = $('#pwSave');
+    btn.disabled = true;
+    btn.textContent = 'Bezig…';
+    encryptConfig(cfg, pw).then(function (auth) {
+      var p = queue.then(function () {
+        return backend.commit('Beheerderswachtwoord ingesteld', null,
+          { text: [{ path: AUTH_PATH, content: JSON.stringify(auth, null, 2) + '\n' }] });
+      });
+      queue = p.catch(function () {});
+      return p.then(function () {
+        authInfo = auth;
+        renderPasswordPanel();
+        toast('Wachtwoord opgeslagen. Over ongeveer een minuut kun je ermee inloggen.');
+      });
+    }).catch(function (e) { toast(e.message, true); })
+      .then(function () { btn.disabled = false; btn.textContent = 'Wachtwoord opslaan'; });
+  }
+
+  function showConnect() {
+    $('#connect').hidden = false;
+    $('#connect').open = true;
+  }
+
+  function showLogin() {
+    $('#login').hidden = false;
+    $('#connect').hidden = true;
+    setTimeout(function () { $('#loginForm').password.focus(); }, 0);
+  }
+
   function start(b, label) {
     backend = b;
     return b.load().then(function (d) {
@@ -608,8 +721,10 @@
       $('#connect').open = false;
       $('#connstate').textContent = label;
       $('#logout').hidden = b instanceof DemoBackend;
+      $('#login').hidden = true;
       render();
       renderEmbeds();
+      renderPasswordPanel();
     });
   }
 
@@ -631,6 +746,48 @@
               function (e) { toast(e.message, true); })
         .then(function () { btn.disabled = false; });
     });
+
+    var lf = $('#loginForm');
+    lf.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var btn = $('button[type=submit]', lf);
+      btn.disabled = true;
+      btn.textContent = 'Controleren…';
+      decryptConfig(authInfo, lf.password.value)
+        .then(function (cfg) {
+          return start(new GitHubBackend(cfg), 'Ingelogd met wachtwoord').then(function () {
+            saveSettings(cfg, lf.remember.checked);
+          });
+        })
+        .catch(function (e) {
+          toast(e.message, true);
+          lf.password.select();
+        })
+        .then(function () { btn.disabled = false; btn.textContent = 'Inloggen'; });
+    });
+    $('#useToken').addEventListener('click', function () {
+      $('#login').hidden = true;
+      showConnect();
+    });
+
+    $('#pwGenerate').addEventListener('click', function () {
+      $('#pwInput').value = randomPassword();
+      $('#pwInput').type = 'text';
+    });
+    $('#pwShow').addEventListener('click', function () {
+      var i = $('#pwInput');
+      i.type = i.type === 'password' ? 'text' : 'password';
+    });
+    $('#pwCopy').addEventListener('click', function (ev) {
+      var v = $('#pwInput').value;
+      if (!v) return;
+      var b = ev.currentTarget;
+      navigator.clipboard.writeText(v).then(function () {
+        b.textContent = 'Gekopieerd ✓';
+        setTimeout(function () { b.textContent = 'Kopiëren'; }, 1500);
+      }, function () { prompt('Kopieer:', v); });
+    });
+    $('#pwSave').addEventListener('click', savePassword);
 
     $('#logout').addEventListener('click', function () {
       localStorage.removeItem(SETTINGS_KEY);
@@ -679,11 +836,19 @@
       mode.textContent = 'Demo – wijzigingen blijven alleen in deze browser';
       $('#connect').hidden = true;
       start(new DemoBackend(), 'Demo');
-    } else if (s.token && s.owner && s.repo) {
-      start(new GitHubBackend(s), 'Verbonden met ' + s.owner + '/' + s.repo)
-        .catch(function (e) { $('#connect').open = true; toast(e.message, true); });
     } else {
-      $('#connect').open = true;
+      fetchAuth().then(function (auth) {
+        authInfo = auth;
+        if (s.token && s.owner && s.repo) {
+          return start(new GitHubBackend(s), 'Verbonden met ' + s.owner + '/' + s.repo)
+            .catch(function (e) {
+              toast(e.message, true);
+              if (auth) showLogin(); else showConnect();
+            });
+        }
+        if (auth) showLogin();
+        else showConnect();
+      });
     }
   }
 

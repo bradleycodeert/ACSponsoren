@@ -96,6 +96,48 @@
       grid.appendChild(makeLogo(s, 'card' + (boxed ? ' boxed' : '')));
     });
     root.replaceChildren(grid);
+
+    // Zonder ?size= past het raster zich aan het embedvak aan: alle logo's
+    // zo groot mogelijk zichtbaar zonder schuifbalk, op desktop én mobiel.
+    if (params.has('size')) return;
+    document.body.classList.add('fit');
+    grid.classList.add('fit');
+    var maxH = num('max', type === 'ambassadeur' ? 140 : 100, 20, 400);
+    var gapMax = num('gap', 16, 0, 200);
+    var n = list.length;
+
+    function fit() {
+      var W = document.documentElement.clientWidth;
+      var H = window.innerHeight;
+      if (!W || !H) return;
+      var best = null;
+      for (var cols = 1; cols <= n; cols++) {
+        var g = Math.min(gapMax, Math.max(4, ((W - 24) / cols) * 0.08));
+        var p = Math.min(12, g);
+        var cw = Math.floor((W - 2 * p - (cols - 1) * g) / cols);
+        if (cw < 20) break;
+        var ch = Math.min(cw / ratio, maxH);
+        var rows = Math.ceil(n / cols);
+        var total = rows * ch + (rows - 1) * g + 2 * p;
+        var cand = { h: ch, w: Math.floor(ch * ratio), g: g, p: p, cols: cols, over: total - H };
+        if (cand.over <= 0) {
+          if (!best || best.over > 0 || cand.h > best.h + 0.5) best = cand;
+        } else if (!best || (best.over > 0 && cand.over < best.over)) {
+          best = cand; // past nergens: kies wat het minst uitsteekt (dan kan er gescrold worden)
+        }
+      }
+      if (!best) return;
+      grid.style.setProperty('--h', best.h.toFixed(1) + 'px');
+      grid.style.setProperty('--w', best.w + 'px');
+      grid.style.setProperty('--gap', best.g.toFixed(1) + 'px');
+      grid.style.padding = best.p.toFixed(1) + 'px';
+      grid.style.maxWidth = Math.ceil(best.cols * best.w + (best.cols - 1) * best.g + 2 * best.p + 1) + 'px';
+      document.body.style.overflowY = best.over > 0 ? 'auto' : 'hidden';
+    }
+
+    fit();
+    var t;
+    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 100); });
   }
 
   /* ---------------- Carrousel ---------------- */

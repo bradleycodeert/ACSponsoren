@@ -14,12 +14,28 @@
       <span class="sub">Autocross Haarlemmermeer</span>
       <span id="mode" class="pill" hidden></span>
       <span id="livestatus" class="pill" hidden></span>
+      <span class="spacer"></span>
+      <button type="button" id="logout" class="btn small light" hidden>Uitloggen</button>
     </div>
   </header>
 
   <main class="wrap">
+    <!-- Inloggen met wachtwoord -->
+    <section id="login" class="panel login" hidden>
+      <h2>Inloggen</h2>
+      <form id="loginForm" class="form">
+        <label>Wachtwoord<input name="password" type="password" required autocomplete="current-password"></label>
+        <label class="check"><input name="remember" type="checkbox"> Onthouden op dit apparaat</label>
+        <div class="actions">
+          <button type="submit" class="btn primary">Inloggen</button>
+          <span class="spacer"></span>
+          <button type="button" id="useToken" class="btn ghost small">Inloggen met GitHub-token</button>
+        </div>
+      </form>
+    </section>
+
     <!-- Verbinding -->
-    <details id="connect" class="panel">
+    <details id="connect" class="panel" hidden>
       <summary><h2>Verbinding</h2><span id="connstate" class="muted"></span></summary>
       <form id="connectForm" class="form">
         <p class="muted">De logo's worden opgeslagen in de GitHub-repository. Je hebt eenmalig een
@@ -34,7 +50,6 @@
         <label class="check"><input name="remember" type="checkbox" checked> Onthouden op dit apparaat</label>
         <div class="actions">
           <button type="submit" class="btn primary">Verbinden</button>
-          <button type="button" id="logout" class="btn" hidden>Uitloggen</button>
           <a href="?demo" class="btn ghost">Probeer de demo</a>
         </div>
       </form>
@@ -73,6 +88,21 @@
         <div class="cat">
           <h3>Vrienden v/d Cross <span class="count" data-count="vriend"></span></h3>
           <div class="list" data-list="vriend"></div>
+        </div>
+      </section>
+
+      <!-- Wachtwoord -->
+      <section id="pwPanel" class="panel" hidden>
+        <h2>Wachtwoord voor beheerders</h2>
+        <p class="muted">Met dit wachtwoord kunnen beheerders inloggen zonder eigen GitHub-token. Het token van deze
+          verbinding wordt versleuteld opgeslagen en is alleen met het wachtwoord te openen. Deel het wachtwoord alleen met beheerders.</p>
+        <p id="pwState" class="muted"></p>
+        <div class="actions">
+          <input id="pwInput" type="password" class="pw" autocomplete="new-password" placeholder="Wachtwoord (min. 12 tekens)">
+          <button type="button" id="pwGenerate" class="btn">Willekeurig</button>
+          <button type="button" id="pwShow" class="btn">Toon</button>
+          <button type="button" id="pwCopy" class="btn">Kopiëren</button>
+          <button type="button" id="pwSave" class="btn primary">Wachtwoord opslaan</button>
         </div>
       </section>
 

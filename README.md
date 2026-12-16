@@ -26,13 +26,17 @@ Alles draait gratis op **GitHub Pages**. Logo's en de lijst (`data/sponsors.json
    - *Permissions → Repository permissions → Contents*: **Read and write**
    - Kies een vervaldatum (bijvoorbeeld 1 jaar) en klik *Generate token*. Kopieer het token.
 
-   Het token geeft alleen toegang tot deze repository. Iedere beheerder kan een eigen token maken
-   (met een eigen GitHub-account dat *collaborator* is op de repository).
+   Het token geeft alleen toegang tot deze repository.
+4. **Beheerderswachtwoord instellen.** Open **`https://bradleycodeert.github.io/ACSponsoren/admin/`**, vul bij
+   *Verbinding* het token in en klik *Verbinden*. Onderaan staat **Wachtwoord voor beheerders**:
+   klik *Willekeurig*, dan *Kopiëren* (bewaar het wachtwoord, bijv. in een wachtwoordmanager) en *Wachtwoord opslaan*.
+   Na ongeveer een minuut kunnen beheerders met alleen dat wachtwoord inloggen.
 
 ## 2. Beheerpagina gebruiken
 
-Open **`https://bradleycodeert.github.io/ACSponsoren/admin/`** en vul bij *Verbinding* het token in
-(eigenaar en repository worden automatisch ingevuld). Met *Onthouden op dit apparaat* hoef je dat maar één keer te doen.
+Open **`https://bradleycodeert.github.io/ACSponsoren/admin/`** en log in met het beheerderswachtwoord.
+Met *Onthouden op dit apparaat* hoef je dat maar één keer te doen. Het wachtwoord blijft hetzelfde
+totdat je zelf een nieuw wachtwoord opslaat.
 
 - **Logo's toevoegen:** sleep één of meer bestanden in het uploadvak, vul naam en (optioneel) website in,
   kies *Ambassadeur* of *Vriend* en klik *Uploaden*. Grote afbeeldingen worden automatisch verkleind (max. 800×400).
@@ -53,11 +57,16 @@ In de Wix-editor: **Toevoegen (+) → Insluiten → Een website insluiten** en p
 | Waar | Link | Advieshoogte in Wix |
 |---|---|---|
 | Carrousel bovenaan | `https://bradleycodeert.github.io/ACSponsoren/embed/carrousel.html?bg=ffffff` | 60–80 px |
-| Ambassadeurs | `https://bradleycodeert.github.io/ACSponsoren/embed/ambassadeurs.html` | afhankelijk van het aantal logo's |
-| Vrienden | `https://bradleycodeert.github.io/ACSponsoren/embed/vrienden.html` | afhankelijk van het aantal logo's |
+| Ambassadeurs | `https://bradleycodeert.github.io/ACSponsoren/embed/ambassadeurs.html` | desktop ±900 px, mobiel ±950 px |
+| Vrienden | `https://bradleycodeert.github.io/ACSponsoren/embed/vrienden.html` | desktop ±700 px, mobiel ±650 px |
 
-Dit hoeft maar één keer: daarna past de inhoud zich vanzelf aan. Een Wix-embedvak heeft wel een vaste hoogte.
-Komen er veel logo's bij, maak het vak dan hoger (anders verschijnt er een schuifbalk in het vak).
+Dit hoeft maar één keer: daarna past de inhoud zich vanzelf aan.
+
+**Mobiel:** de rasters schalen zich automatisch naar het embedvak. Alle logo's passen altijd in het vak,
+zonder schuifbalk, op desktop én telefoon. Hoe hoger je het vak maakt, hoe groter de logo's.
+In Wix stel je de hoogte voor mobiel apart in: open de **mobiele editor** (telefoonicoon bovenaan),
+selecteer het embedvak en sleep het groter. De hoogtes hierboven zijn een goed begin voor het huidige aantal logo's;
+blijft er onderaan veel lege ruimte over, maak het vak dan wat kleiner.
 
 ### Opties (achter de link plakken)
 
@@ -74,7 +83,8 @@ Combineer opties met `&`, bijvoorbeeld `carrousel.html?bg=ffffff&speed=30&height
 | `direction=right` | carrousel | naar rechts laten lopen | links |
 | `fade=0` | carrousel | geen vervaging aan de randen | aan |
 | `pause=0` | carrousel | niet stoppen als de muis erop staat | stopt |
-| `size` | raster | hoogte van een logokaart in pixels | `120` (ambassadeurs) / `80` (vrienden) |
+| `max` | raster | maximale hoogte van een logokaart bij automatisch schalen | `140` (ambassadeurs) / `100` (vrienden) |
+| `size` | raster | vaste kaarthoogte in pixels in plaats van automatisch schalen (bij te weinig ruimte verschijnt een schuifbalk) | automatisch |
 | `ratio` | raster | breedte/hoogte-verhouding van een kaart | `1.8` |
 | `card=0` | raster | zonder witte kaart achter het logo | met kaart |
 | `align=left` | raster | links uitlijnen i.p.v. centreren | gecentreerd |
@@ -83,7 +93,8 @@ Combineer opties met `&`, bijvoorbeeld `carrousel.html?bg=ffffff&speed=30&height
 ## Hoe het werkt
 
 ```
-admin/            beheerpagina (alleen te gebruiken met een geldig token)
+admin/            beheerpagina (inloggen met wachtwoord of GitHub-token)
+admin/auth.json   versleuteld token (ontstaat bij het instellen van het wachtwoord)
 embed/            de drie embedpagina's
 assets/embed.*    gedeelde code en opmaak van de embeds
 data/sponsors.json  de lijst met sponsoren
@@ -106,6 +117,16 @@ De beheerpagina praat rechtstreeks met de GitHub API vanuit de browser. Elke wij
 wordt één commit op `main`; GitHub Pages publiceert die automatisch. De embeds halen de lijst bij elke
 paginaweergave vers op.
 
-**Beveiliging:** het token wordt alleen in de browser van de beheerder bewaard. Gebruik een fine-grained
-token met alleen *Contents: Read and write* op deze ene repository, en klik *Uitloggen* op een gedeelde computer.
-Gelekt of kwijt? Trek het token in op GitHub en maak een nieuw.
+**Wachtwoord en beveiliging**
+
+- Het GitHub-token staat versleuteld in `admin/auth.json` (AES-256-GCM, sleutel afgeleid van het wachtwoord met
+  PBKDF2, 600.000 rondes). Het wachtwoord zelf wordt nergens opgeslagen. Zonder wachtwoord is het token niet te lezen.
+- De repository is openbaar, dus iedereen kan `auth.json` downloaden en proberen het wachtwoord te raden. Gebruik daarom
+  het **willekeurige wachtwoord** (20 tekens) en geen zelfbedacht, kort wachtwoord.
+- De pagina zelf (HTML) is wel openbaar, maar zonder wachtwoord zie je geen beheerfuncties en kun je niets wijzigen.
+  De sponsorlijst en logo's zijn sowieso openbaar: die staan op de website.
+- Gebruik een fine-grained token met alleen *Contents: Read and write* op deze ene repository.
+- **Token verlopen?** Maak een nieuw token, log in via *Inloggen met GitHub-token* en sla bij *Wachtwoord voor
+  beheerders* opnieuw **hetzelfde wachtwoord** op. Beheerders merken dan niets.
+- **Wachtwoord gelekt?** Trek het token in op GitHub, maak een nieuw token en sla een nieuw willekeurig wachtwoord op.
+- Klik *Uitloggen* (rechtsboven) op een gedeelde computer.

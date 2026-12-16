@@ -98,8 +98,11 @@ a.card.boxed:hover { box-shadow: 0 6px 16px rgba(0, 0, 0, .25); }
   color: #888;
 }
 
+.grid.fit { margin: 0 auto; }
+.grid.fit .card { border-radius: 3px; }
+
 @media (max-width: 480px) {
-  .card {
+  .grid:not(.fit) .card {
     width: calc(var(--w, 220px) * .7);
     height: calc(var(--h, 120px) * .7);
   }
