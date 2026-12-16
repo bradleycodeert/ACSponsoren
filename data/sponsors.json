@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T21:26:46.321Z",
+  "updated": "2026-12-16T21:41:27.005Z",
   "sponsors": [
     {
       "id": "8wvkouwptp",
@@ -14,13 +14,6 @@
       "url": "",
       "category": "ambassadeur",
       "logo": "logos/c-p-p-roeloffs-transport-xqd3d6.jpg"
-    },
-    {
-      "id": "v0j0tgkns2",
-      "name": "Dreijer Event Support",
-      "url": "",
-      "category": "ambassadeur",
-      "logo": "logos/dreijer-event-support-au2ei5.png"
     },
     {
       "id": "c1mwabf2qf",
@@ -952,6 +945,13 @@
       "url": "",
       "category": "vriend",
       "logo": "logos/compeer-infra-xtsbba.png"
+    },
+    {
+      "id": "v0j0tgkns2",
+      "name": "Dreijer Event Support",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/dreijer-event-support-au2ei5.png"
     }
   ]
 }
