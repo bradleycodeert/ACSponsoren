@@ -1,0 +1,957 @@
+{
+  "updated": "2026-12-16T21:26:46.321Z",
+  "sponsors": [
+    {
+      "id": "8wvkouwptp",
+      "name": "Oranjevereniging Beatrix Nieuw-Vennep",
+      "url": "https://www.ov-beatrix.nl/",
+      "category": "ambassadeur",
+      "logo": "logos/oranjevereniging-beatrix-nieuw-vennep-xmg6im.jpg"
+    },
+    {
+      "id": "643rd8vv7n",
+      "name": "C.P. & P. Roeloffs Transport",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/c-p-p-roeloffs-transport-xqd3d6.jpg"
+    },
+    {
+      "id": "v0j0tgkns2",
+      "name": "Dreijer Event Support",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/dreijer-event-support-au2ei5.png"
+    },
+    {
+      "id": "c1mwabf2qf",
+      "name": "Auto First Van der Maarl",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/auto-first-van-der-maarl-fb69aq.jpg"
+    },
+    {
+      "id": "6tsmc27t10",
+      "name": "RVE Hoveniers & Aannemersbedrijf",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/rve-hoveniers-aannemersbedrijf-hcu2vr.jpg"
+    },
+    {
+      "id": "fbv6rpqrir",
+      "name": "Mohatra Nieuw-Vennep",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/mohatra-nieuw-vennep-x81vwy.jpg"
+    },
+    {
+      "id": "ax1hbvi709",
+      "name": "PUM",
+      "url": "https://www.pumenthoven.nl/",
+      "category": "ambassadeur",
+      "logo": "logos/pum-a6592z.jpg"
+    },
+    {
+      "id": "yrff3k391z",
+      "name": "Metaalrecycling Hoofddorp B.V.",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/metaalrecycling-hoofddorp-b-v-y1c5t8.jpg"
+    },
+    {
+      "id": "0whysqxa2t",
+      "name": "AW Groep",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/aw-groep-ja8i9o.jpg"
+    },
+    {
+      "id": "3qucbp37zb",
+      "name": "Meijer Tegels & Sanitair",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/meijer-tegels-sanitair-pg2vv9.jpg"
+    },
+    {
+      "id": "dcnzvzpc0i",
+      "name": "Houthandel Getsewoud",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/houthandel-getsewoud-a5s1qp.jpg"
+    },
+    {
+      "id": "o18o2vuore",
+      "name": "TK Kunststof Puien",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/tk-kunststof-puien-ru7mor.png"
+    },
+    {
+      "id": "q34e98px09",
+      "name": "C&T Reklame",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/c-t-reklame-jg4wpd.jpg"
+    },
+    {
+      "id": "hh0orkcp6m",
+      "name": "SourceNRG",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/sourcenrg-dq48wm.jpg"
+    },
+    {
+      "id": "lv2ng41cur",
+      "name": "DJ Middelkoop",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/dj-middelkoop-ua9dq5.jpg"
+    },
+    {
+      "id": "oqlo6wac2n",
+      "name": "Van den Berg Was & Zo",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/van-den-berg-was-zo-gl2lbo.png"
+    },
+    {
+      "id": "qmb3vu7f40",
+      "name": "Firemen Dakarteam",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/firemen-dakarteam-agbgz9.png"
+    },
+    {
+      "id": "i2jwg5g9by",
+      "name": "L.T.A. Tuinwerk",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/l-t-a-tuinwerk-4xd23h.jpg"
+    },
+    {
+      "id": "tbln2qxe73",
+      "name": "PakketDirect",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/pakketdirect-onw4ba.jpg"
+    },
+    {
+      "id": "m5swwnrjff",
+      "name": "Ophof Montages B.V.",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/ophof-montages-b-v-ix77d7.jpg"
+    },
+    {
+      "id": "91mpugzay3",
+      "name": "Rally for Kids",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/rally-for-kids-c8kcab.jpg"
+    },
+    {
+      "id": "eutq4wje00",
+      "name": "Rabobank",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/rabobank-1q6ta2.jpg"
+    },
+    {
+      "id": "pmpakauruo",
+      "name": "Van den Berg Spuitwerk & Zo",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/van-den-berg-spuitwerk-zo-2od1b5.png"
+    },
+    {
+      "id": "3mtkaxz808",
+      "name": "Smelt Portofoons.nl",
+      "url": "https://portofoons.nl/",
+      "category": "ambassadeur",
+      "logo": "logos/smelt-portofoons-nl-xdnh3n.jpg"
+    },
+    {
+      "id": "i8t09y4ccn",
+      "name": "J. Heemskerk Export B.V.",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/j-heemskerk-export-b-v-pbkffi.jpg"
+    },
+    {
+      "id": "vjc36pep4g",
+      "name": "Loon op Zand Grondverzet",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/loon-op-zand-grondverzet-b8yfag.jpg"
+    },
+    {
+      "id": "x6gtma1nh4",
+      "name": "Glasservice Leeflang B.V.",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/glasservice-leeflang-b-v-5dozf8.png"
+    },
+    {
+      "id": "egihx1z0q7",
+      "name": "Lift IQ",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/lift-iq-o5a510.jpg"
+    },
+    {
+      "id": "9yryafr9vx",
+      "name": "Griekspoor",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/griekspoor-beixom.jpg"
+    },
+    {
+      "id": "n6wadho3lz",
+      "name": "Autobedrijf Langenkamp & Van Steen",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/autobedrijf-langenkamp-van-steen-ag0p74.jpg"
+    },
+    {
+      "id": "472d6ctv7s",
+      "name": "JdB",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/jdb-egen0z.jpg"
+    },
+    {
+      "id": "nsqycezen4",
+      "name": "Boval",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/boval-9s81xo.jpg"
+    },
+    {
+      "id": "bb25wdfv9r",
+      "name": "Van Varik European Truck- & TrailerCare",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/van-varik-european-truck-trailercare-93wvpk.jpg"
+    },
+    {
+      "id": "uk48cmdtpl",
+      "name": "ABC Scherm",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/abc-scherm-gyi1wk.jpg"
+    },
+    {
+      "id": "uzlvj2c5gy",
+      "name": "Van Arkel Bouw BV",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/van-arkel-bouw-bv-wkz5yu.jpg"
+    },
+    {
+      "id": "jzn7nrrfv6",
+      "name": "Duineveld Administraties",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/duineveld-administraties-cmumcb.jpg"
+    },
+    {
+      "id": "17daa6vfos",
+      "name": "Gewoon Mooy",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/gewoon-mooy-r296sa.png"
+    },
+    {
+      "id": "zv84siw9jg",
+      "name": "Van Hal Sloopwerken BV",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/van-hal-sloopwerken-bv-sd4x6d.jpg"
+    },
+    {
+      "id": "7zpmk6nqfq",
+      "name": "Casa Sentir",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/casa-sentir-blt0ew.jpg"
+    },
+    {
+      "id": "55l74bnapt",
+      "name": "EHBO Vereniging Nieuw-Vennep",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/ehbo-vereniging-nieuw-vennep-554s0i.png"
+    },
+    {
+      "id": "mr7atuba3m",
+      "name": "JCS",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/jcs-tu6cd3.jpg"
+    },
+    {
+      "id": "o8hqu4r3gf",
+      "name": "Jeugdland Nieuw-Vennep",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/jeugdland-nieuw-vennep-51y9k9.jpg"
+    },
+    {
+      "id": "p75td4yzq8",
+      "name": "Isero",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/isero-hs6ips.jpg"
+    },
+    {
+      "id": "kbfnzxej8s",
+      "name": "HCnieuws.nl",
+      "url": "https://hcnieuws.nl/",
+      "category": "ambassadeur",
+      "logo": "logos/hcnieuws-nl-cbv4ns.jpg"
+    },
+    {
+      "id": "j0l3iy2gbz",
+      "name": "Intertraining",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/intertraining-00vilg.jpg"
+    },
+    {
+      "id": "9cp4lix3v7",
+      "name": "Paul de Koker",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/paul-de-koker-su0yv0.jpg"
+    },
+    {
+      "id": "7j343tbe30",
+      "name": "Kraakman",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/kraakman-ph4ymk.png"
+    },
+    {
+      "id": "6ayx1296oz",
+      "name": "Le Gardinier",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/le-gardinier-gm8zfi.jpg"
+    },
+    {
+      "id": "7jf2hs58sb",
+      "name": "Jongeneel Brood & Banket",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/jongeneel-brood-banket-kd2h8j.jpg"
+    },
+    {
+      "id": "as4z4r0w0j",
+      "name": "Stichting Paraat voor Nieuw-Vennep",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/stichting-paraat-voor-nieuw-vennep-0jt443.jpg"
+    },
+    {
+      "id": "dmn6ycrwk2",
+      "name": "Foodmaster",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/foodmaster-3c3wa3.png"
+    },
+    {
+      "id": "fzq5z8rlrs",
+      "name": "MVD Photography",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/mvd-photography-ws204k.jpg"
+    },
+    {
+      "id": "o9mvucl03e",
+      "name": "Recycling.nl",
+      "url": "https://recycling.nl/",
+      "category": "ambassadeur",
+      "logo": "logos/recycling-nl-54q8ww.jpg"
+    },
+    {
+      "id": "aq1bhkw1b2",
+      "name": "Liefs uit Haarlemmermeer",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/liefs-uit-haarlemmermeer-6n9qyk.jpg"
+    },
+    {
+      "id": "yp0xyi5fgi",
+      "name": "Grand Café De Parel",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/grand-cafe-de-parel-t8agqm.jpg"
+    },
+    {
+      "id": "pleju9kinz",
+      "name": "Vleeschhouwerij De Scharrelaer",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/vleeschhouwerij-de-scharrelaer-budkhg.jpg"
+    },
+    {
+      "id": "jd77ko9g5s",
+      "name": "Peltex",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/peltex-5dp2dv.jpg"
+    },
+    {
+      "id": "yg8g6remf0",
+      "name": "Fa. van Staveren",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/fa-van-staveren-4msqt8.jpg"
+    },
+    {
+      "id": "iixw9y67hy",
+      "name": "De Rustende Jager",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/de-rustende-jager-2mdcyv.jpg"
+    },
+    {
+      "id": "184mj12bj9",
+      "name": "Vrijbloed",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/vrijbloed-qc2jgk.png"
+    },
+    {
+      "id": "1lmvcpzko4",
+      "name": "Munsterman Agrarische Diensten",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/munsterman-agrarische-diensten-4cposs.jpg"
+    },
+    {
+      "id": "17y28kiyml",
+      "name": "Visser Assen",
+      "url": "https://www.visser-assen.nl/",
+      "category": "ambassadeur",
+      "logo": "logos/visser-assen-oydyty.jpg"
+    },
+    {
+      "id": "ekyrdkb6pq",
+      "name": "Topbloemen.nl",
+      "url": "https://topbloemen.nl/",
+      "category": "ambassadeur",
+      "logo": "logos/topbloemen-nl-a2stjf.jpg"
+    },
+    {
+      "id": "e62aa9hovk",
+      "name": "Visscher",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/visscher-xft5tk.png"
+    },
+    {
+      "id": "srzsn39h7l",
+      "name": "CCA Gijzenberg Agri Service",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/cca-gijzenberg-agri-service-vr6k89.jpg"
+    },
+    {
+      "id": "0yz23d8e4l",
+      "name": "Mts. Gijzenberg",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/mts-gijzenberg-pjqsqg.jpg"
+    },
+    {
+      "id": "zajvgxei5d",
+      "name": "Versteeg Bandenservice",
+      "url": "",
+      "category": "ambassadeur",
+      "logo": "logos/versteeg-bandenservice-muurzn.png"
+    },
+    {
+      "id": "0i60xxpejl",
+      "name": "Profile",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/profile-3gt5er.jpg"
+    },
+    {
+      "id": "mhan9p0fs5",
+      "name": "Attingo Data Recovery",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/attingo-data-recovery-pnrg66.jpg"
+    },
+    {
+      "id": "3rwy9m6e12",
+      "name": "Auto 2000",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/auto-2000-eldccv.jpg"
+    },
+    {
+      "id": "mtk4kcn0l3",
+      "name": "Autoschade Herstel Haarlemmermeer",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/autoschade-herstel-haarlemmermeer-m6vc6v.jpg"
+    },
+    {
+      "id": "6asdgf6zmx",
+      "name": "Tegelhandel Brouwer B.V.",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/tegelhandel-brouwer-b-v-eaz20z.jpg"
+    },
+    {
+      "id": "hd6am5vso8",
+      "name": "Rob Blom Tuinen",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/rob-blom-tuinen-zg21nf.jpg"
+    },
+    {
+      "id": "q1qan3q36m",
+      "name": "Privacy Proof",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/privacy-proof-iaj4to.png"
+    },
+    {
+      "id": "acd7bzma95",
+      "name": "Camper Company",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/camper-company-vke6z6.jpg"
+    },
+    {
+      "id": "7k470rbn20",
+      "name": "Barendsma Interieur",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/barendsma-interieur-dopqpw.jpg"
+    },
+    {
+      "id": "q8qkt9jqt9",
+      "name": "Carpentier Mooren",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/carpentier-mooren-b082mc.jpg"
+    },
+    {
+      "id": "tlx06teyx0",
+      "name": "Hortensia's Duivenvoorden",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/hortensia-s-duivenvoorden-qhxa90.jpg"
+    },
+    {
+      "id": "m0b5ynoxmw",
+      "name": "Dré's Facility Service",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/dre-s-facility-service-ezgq3x.jpg"
+    },
+    {
+      "id": "1w4871q97j",
+      "name": "Delta Planning",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/delta-planning-g9ttes.jpg"
+    },
+    {
+      "id": "w0gu411x27",
+      "name": "Nico Duivenvoorden",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/nico-duivenvoorden-pk3jlb.jpg"
+    },
+    {
+      "id": "zog1cb6ie7",
+      "name": "Ex-Ox-Tox",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/ex-ox-tox-qlgyop.jpg"
+    },
+    {
+      "id": "axtot9gls5",
+      "name": "Floor Inn",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/floor-inn-jtsf2n.jpg"
+    },
+    {
+      "id": "3tc4rh2sso",
+      "name": "Gromax Verhuur",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/gromax-verhuur-w22kc9.jpg"
+    },
+    {
+      "id": "11enllkqi0",
+      "name": "Giltay Veth Advocatenkantoor",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/giltay-veth-advocatenkantoor-zfm2en.jpg"
+    },
+    {
+      "id": "hkpmnbsugf",
+      "name": "Elkro",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/elkro-97q5m3.jpg"
+    },
+    {
+      "id": "h3rxi44izi",
+      "name": "Jaccs Online Marketing",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/jaccs-online-marketing-02cf8o.png"
+    },
+    {
+      "id": "vg6h8fxw2o",
+      "name": "Hartgerink en Klomp",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/hartgerink-en-klomp-wqu6zw.jpg"
+    },
+    {
+      "id": "pwiugq7lpf",
+      "name": "Huiberts Installatietechniek",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/huiberts-installatietechniek-ajtqp0.jpg"
+    },
+    {
+      "id": "k6kxxkmc8t",
+      "name": "Honcoop Tweewielers",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/honcoop-tweewielers-baxlsp.jpg"
+    },
+    {
+      "id": "bff3bico7v",
+      "name": "HR Garage",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/hr-garage-4n2bu3.jpg"
+    },
+    {
+      "id": "js1ltvbfbb",
+      "name": "Korthuis Elektrotechniek",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/korthuis-elektrotechniek-mjs1vo.jpg"
+    },
+    {
+      "id": "ckboxdwqop",
+      "name": "Klik Security",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/klik-security-028hcf.jpg"
+    },
+    {
+      "id": "0jrufpgplg",
+      "name": "Wormenkwekerij A.D. Kranenburg",
+      "url": "https://viswormen.info/",
+      "category": "vriend",
+      "logo": "logos/wormenkwekerij-a-d-kranenburg-mxk8e4.jpg"
+    },
+    {
+      "id": "xa4x2823rt",
+      "name": "Koesveld Rioolonderhoud BV",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/koesveld-rioolonderhoud-bv-tuyd5d.jpg"
+    },
+    {
+      "id": "7hjf90l9vn",
+      "name": "Maze",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/maze-30kcy5.jpg"
+    },
+    {
+      "id": "hhjbai4ise",
+      "name": "Mechanisatie Haarlemmermeer",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/mechanisatie-haarlemmermeer-6buc2x.jpg"
+    },
+    {
+      "id": "2q6rjw3fe0",
+      "name": "Auto Luykx",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/auto-luykx-ewdmhi.png"
+    },
+    {
+      "id": "84h9xuejd9",
+      "name": "Logo's & Letters",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/logo-s-letters-xj1q2k.jpg"
+    },
+    {
+      "id": "9qfku6q66n",
+      "name": "Meerland Bouw",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/meerland-bouw-5gz4im.jpg"
+    },
+    {
+      "id": "nlq3b69ran",
+      "name": "RVB Bliksembeveiliging",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/rvb-bliksembeveiliging-x89udn.jpg"
+    },
+    {
+      "id": "on6cxtzwow",
+      "name": "Opdam Autorecycling",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/opdam-autorecycling-g9s6u7.jpg"
+    },
+    {
+      "id": "x83dqs7aal",
+      "name": "RVR Loon- en Verhuurbedrijf",
+      "url": "https://www.rvrloonbedrijf.nl/",
+      "category": "vriend",
+      "logo": "logos/rvr-loon-en-verhuurbedrijf-r1vzd8.jpg"
+    },
+    {
+      "id": "999j7913ld",
+      "name": "Vakgarage Spijker & Vergunst",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/vakgarage-spijker-vergunst-v250jw.jpg"
+    },
+    {
+      "id": "7n09ik2uid",
+      "name": "Safety Rent",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/safety-rent-a5snbf.jpg"
+    },
+    {
+      "id": "uyvipqpocx",
+      "name": "Thomas Cultuurtechniek B.V.",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/thomas-cultuurtechniek-b-v-32l9mj.jpg"
+    },
+    {
+      "id": "3v2doigs7k",
+      "name": "Techprof",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/techprof-sy3s07.jpg"
+    },
+    {
+      "id": "lzhhg6pf4f",
+      "name": "Tuincentrum Suidgeest",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/tuincentrum-suidgeest-tl71q8.jpg"
+    },
+    {
+      "id": "mhwa55jbyz",
+      "name": "Stal 't Kabel",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/stal-t-kabel-ujtjm2.png"
+    },
+    {
+      "id": "461x7p61a5",
+      "name": "Verkaik",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/verkaik-ym4iue.jpg"
+    },
+    {
+      "id": "qe2gettiok",
+      "name": "Vervloed Aanhangwagens & Trailers BV",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/vervloed-aanhangwagens-trailers-bv-kql6aa.jpg"
+    },
+    {
+      "id": "wsl4ywvuv8",
+      "name": "Veenstra Garage",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/veenstra-garage-49is9q.jpg"
+    },
+    {
+      "id": "8ayfbgfvdt",
+      "name": "Dennis Vollenga Technische Dienst",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/dennis-vollenga-technische-dienst-58ygsc.jpg"
+    },
+    {
+      "id": "3u0g7iktrr",
+      "name": "123 Terrasreinigen",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/123-terrasreinigen-b99zud.png"
+    },
+    {
+      "id": "xqnbw58ghi",
+      "name": "Birgit Cramer Content Beheer",
+      "url": "https://www.meermetcontent.nl/",
+      "category": "vriend",
+      "logo": "logos/birgit-cramer-content-beheer-y24nsj.jpg"
+    },
+    {
+      "id": "iifjqorr8z",
+      "name": "3D Drilling BV",
+      "url": "https://www.3d-drilling.nl/",
+      "category": "vriend",
+      "logo": "logos/3d-drilling-bv-okwsdw.jpg"
+    },
+    {
+      "id": "u5qec14889",
+      "name": "Anema Racing",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/anema-racing-r0e49t.jpg"
+    },
+    {
+      "id": "vjyir9chd2",
+      "name": "Autopark Zuid",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/autopark-zuid-wvw6uw.jpg"
+    },
+    {
+      "id": "aa3swmr8i1",
+      "name": "Broodjes Boetiek",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/broodjes-boetiek-oy0gvu.jpg"
+    },
+    {
+      "id": "41w9lw3m0p",
+      "name": "Van Driel",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/van-driel-gyk6s5.jpg"
+    },
+    {
+      "id": "y3p9sl9t4f",
+      "name": "Kranenburg",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/kranenburg-lyet6p.jpg"
+    },
+    {
+      "id": "5daqqidu75",
+      "name": "Nieuwenhuis Buitenleven",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/nieuwenhuis-buitenleven-b9fc0l.jpg"
+    },
+    {
+      "id": "70uq910f6v",
+      "name": "Tuinplus",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/tuinplus-1rcc63.jpg"
+    },
+    {
+      "id": "0vyqlg9uef",
+      "name": "S. Koolhaas Montage & Timmerwerken",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/s-koolhaas-montage-timmerwerken-ztlsry.jpg"
+    },
+    {
+      "id": "q280mw159r",
+      "name": "Grovom BV",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/grovom-bv-yc235c.jpg"
+    },
+    {
+      "id": "0l8uhxa08i",
+      "name": "Groenewoud Nieuw-Vennep",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/groenewoud-nieuw-vennep-cu7e8m.jpg"
+    },
+    {
+      "id": "kxh9nyk5wl",
+      "name": "Grimach",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/grimach-5wv8hl.png"
+    },
+    {
+      "id": "nkyt4mewbe",
+      "name": "Novateq Engineering",
+      "url": "https://www.novateq.nl/",
+      "category": "vriend",
+      "logo": "logos/novateq-engineering-d4ttuy.jpg"
+    },
+    {
+      "id": "itlu8kt8kk",
+      "name": "Next Elektro- & Beveiligingstechniek",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/next-elektro-beveiligingstechniek-1bz397.png"
+    },
+    {
+      "id": "nfyoera06b",
+      "name": "Idelenburg & van Tol",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/idelenburg-van-tol-07nhpt.jpg"
+    },
+    {
+      "id": "blxar39p9n",
+      "name": "Plaatshop.com",
+      "url": "https://plaatshop.com/",
+      "category": "vriend",
+      "logo": "logos/plaatshop-com-bf3feu.jpg"
+    },
+    {
+      "id": "4cx0t2uxik",
+      "name": "Koolhaas Recycling",
+      "url": "https://www.koolhaasrecycling.nl/",
+      "category": "vriend",
+      "logo": "logos/koolhaas-recycling-at7ua8.jpg"
+    },
+    {
+      "id": "jze76i51ha",
+      "name": "Den Boer Contracting",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/den-boer-contracting-6vo0hb.jpg"
+    },
+    {
+      "id": "ze0stc1qar",
+      "name": "Beelen Mobility",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/beelen-mobility-152liu.png"
+    },
+    {
+      "id": "1tu44tqtnl",
+      "name": "S&S Vastgoed",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/s-s-vastgoed-djjvpr.png"
+    },
+    {
+      "id": "5e75b3vtqr",
+      "name": "Compeer Infra",
+      "url": "",
+      "category": "vriend",
+      "logo": "logos/compeer-infra-xtsbba.png"
+    }
+  ]
+}
